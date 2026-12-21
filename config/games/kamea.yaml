@@ -1,0 +1,57 @@
+game:
+  name: Kamea
+  description: "Capture or hold two tile colors on the enemy rank."
+  type: alternating_board
+
+players:
+  min: 2
+  max: 2
+  roles: asymmetric  # White opens. Benchmark both seat orders.
+
+setup:
+  assignments:
+    - {role: white, assignment_to: player_1}
+    - {role: black, assignment_to: player_2}
+
+phases:
+  - id: white
+    type: single_player_action
+    eligible_role: white
+    handler: kamea_move
+    next_phase: after_white
+  - id: after_white
+    type: automatic
+    handler: kamea_continue
+    next_phase_condition: ongoing
+    next_phase_success: black
+    next_phase_failure: game_end
+  - id: black
+    type: single_player_action
+    eligible_role: black
+    handler: kamea_move
+    next_phase: after_black
+  - id: after_black
+    type: automatic
+    handler: kamea_continue
+    next_phase_condition: ongoing
+    next_phase_success: white
+    next_phase_failure: game_end
+
+state:
+  player_state:
+    - {name: score, initial: 0, visible: true}
+  shared_state:
+    - {name: current_round, initial: 1, visible: true}
+  hidden_state: []
+  history_state: []
+
+win_condition:
+  type: highest_score
+  score_field: score
+
+llm_integration:
+  player_models:
+    player_1: "openai:gpt-4o-mini"
+    player_2: "openai:gpt-4o"
+  prompts: {white: kamea_move, black: kamea_move}
+  parsers: {white: kamea_move, black: kamea_move}

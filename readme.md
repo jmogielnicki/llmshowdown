@@ -28,6 +28,15 @@ This system - including the game-playing logic, output data, and web front-end -
 
 See [the dashboard](https://llmshowdown.io/) for currently implemented and upcoming games.
 
+### Kamea
+
+Kamea is a two-player 7×7 game. Each piece moves according to its starting tile. Win by holding two colors on the far rank through a reply or reducing the opponent to one piece. A malformed or illegal submission forfeits the match.
+
+Run the offline fixtures with `python -m pytest tests/test_kamea.py`. For live play, choose your configured provider and model IDs in the corresponding YAML file. These commands use model calls and can incur costs. Each game lasts up to 120 moves.
+
+- Run one game with `python main.py config/games/kamea.yaml`.
+- Compare models in both seat orders with `python benchmark.py config/benchmarks/kamea.yaml`.
+
 ## Installation
 
 1. Clone the repository:
