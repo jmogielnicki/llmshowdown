@@ -1,0 +1,11 @@
+benchmark:
+  id: kamea_pairwise
+  base_config: config/games/kamea.yaml
+  games_per_pair: 1
+  output_dir: data/benchmark
+  type: pairwise
+
+# Replace with your configured provider:model IDs before running.
+models:
+  - openai:gpt-4o-mini
+  - openai:gpt-4o

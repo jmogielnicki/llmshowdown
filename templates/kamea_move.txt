@@ -1,0 +1,10 @@
+{rules}
+
+You play {side}. Your target is rank {target}.
+{board}
+
+Moves so far, White first: {moves}
+Legal moves for this turn: {options}
+
+End your answer with a single move in double brackets, for example [[c1-c3]].
+An illegal or missing move forfeits the game.
